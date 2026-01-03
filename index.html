@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      const firstname = ["Max", "Gustav", "Siegfried", "Roy"];
+      const lastname = ["Mustermann", "Müller", "Freitag", "Dobrowski"];
+      const age = [7, 9, 8, 6];
+
+      function addStudent() {
+        const newStudent = {
+          firstname: firstname[Math.floor(Math.random() * firstname.length)],
+          lastname: lastname[Math.floor(Math.random() * lastname.length)],
+          age: age[Math.floor(Math.random() * age.length)],
+        };
+        const studentFirstname = document.createTextNode(
+          "Vorname: " + newStudent.firstname
+        );
+        const studentLastname = document.createTextNode(
+          "Nachname: " + newStudent.lastname
+        );
+        const studentAge = document.createTextNode("Alter: " + newStudent.age);
+        const child = document.createElement("div");
+        const firstChild = document.createElement("p");
+        const secondChild = document.createElement("p");
+        const thirdChild = document.createElement("p");
+        firstChild.appendChild(studentFirstname);
+        secondChild.appendChild(studentLastname);
+        thirdChild.appendChild(studentAge);
+        child.classList.add("child");
+        child.appendChild(firstChild);
+        child.appendChild(secondChild);
+        child.appendChild(thirdChild);
+        // child.style.backgroundColor = "ddd";
+        // über JS kann man ebenfalls über die Klasse stylen
+        document.getElementById("parent").appendChild(child);
+      }
+    </script>
+    <style>
+      html {
+        font-size: 62.5%;
+      }
+
+      #parent {
+        display: flex;
+        flex-direction: column;
+      }
+      .child {
+        display: flex;
+        gap: 0.5rem;
+        flex-direction: column;
+        font-size: 2rem;
+        border: solid 0.2rem;
+        background-color: #aaaaaa;
+        padding: 2rem;
+      }
+      .child p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="addStudent()">ADD</button>
+    <div id="parent"></div>
+  </body>
+</html>
